@@ -1,0 +1,10 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+
+# Node (not used at runtime — libs are vendored under js/vendor/)
+node_modules/
+npm-debug.log*

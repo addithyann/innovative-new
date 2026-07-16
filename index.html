@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Innovative Studio — A premium fine art photography, cinematic videography, and creative visual production studio based in the UAE. Capturing emotion and detail under one creative roof." />
+  <meta name="theme-color" content="#0d0d0f" />
+  <title>Innovative Studio — Fine Art Photography & Cinematic Videography</title>
+
+  <link rel="preload" href="assets/fonts/sora-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23F5A623'/%3E%3Ctext x='50' y='72' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='62' fill='%23fff' text-anchor='middle'%3Ein%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <div class="preloader__logo">
+        <span class="logo-mark">in</span>
+      </div>
+      <div class="preloader__bar"><span id="preloaderFill"></span></div>
+      <div class="preloader__count"><span id="preloaderCount">0</span>%</div>
+    </div>
+  </div>
+
+  <!-- Fixed WebGL canvas backdrop -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Custom Focus Cursor -->
+  <div class="custom-cursor" id="customCursor">
+    <div class="custom-cursor__ring"></div>
+    <div class="custom-cursor__dot"></div>
+    <div class="custom-cursor__tick custom-cursor__tick--h"></div>
+    <div class="custom-cursor__tick custom-cursor__tick--v"></div>
+  </div>
+
+  <!-- Camera Viewfinder HUD -->
+  <div class="camera-hud" id="cameraHud">
+    <div class="camera-hud__bracket camera-hud__bracket--tl"></div>
+    <div class="camera-hud__bracket camera-hud__bracket--tr"></div>
+    <div class="camera-hud__bracket camera-hud__bracket--bl"></div>
+    <div class="camera-hud__bracket camera-hud__bracket--br"></div>
+    
+    <div class="camera-hud__grid">
+      <div class="camera-hud__grid-line-h" style="grid-row: 1;"></div>
+      <div class="camera-hud__grid-line-h" style="grid-row: 2;"></div>
+      <div class="camera-hud__grid-line-v" style="grid-column: 1;"></div>
+      <div class="camera-hud__grid-line-v" style="grid-column: 2;"></div>
+    </div>
+    
+    <div class="camera-hud__center"></div>
+    
+    <div class="camera-hud__stats">
+      <div class="camera-hud__rec">
+        <span class="camera-hud__rec-dot"></span>
+        <span>REC</span>
+      </div>
+      <div class="camera-hud__battery">
+        <div class="camera-hud__battery-icon">
+          <div class="camera-hud__battery-fill"></div>
+        </div>
+        <span>80%</span>
+      </div>
+    </div>
+    
+    <div class="camera-hud__exposure">
+      <span>FOCAL <strong id="hudFocal">24mm</strong></span>
+      <span>A <strong id="hudAperture">f/1.2</strong></span>
+      <span>S <strong id="hudShutter">1/2000s</strong></span>
+      <span>ISO <strong id="hudIso">64</strong></span>
+    </div>
+    
+    <div class="camera-hud__focus-scale">
+      <div class="camera-hud__focus-tick camera-hud__focus-tick--major" data-val="∞"></div>
+      <div class="camera-hud__focus-tick"></div>
+      <div class="camera-hud__focus-tick camera-hud__focus-tick--major" data-val="5.0m"></div>
+      <div class="camera-hud__focus-tick"></div>
+      <div class="camera-hud__focus-tick camera-hud__focus-tick--major" data-val="2.0m"></div>
+      <div class="camera-hud__focus-tick"></div>
+      <div class="camera-hud__focus-tick camera-hud__focus-tick--major" data-val="1.0m"></div>
+      <div class="camera-hud__focus-tick"></div>
+      <div class="camera-hud__focus-tick camera-hud__focus-tick--major" data-val="0.5m"></div>
+      <div class="camera-hud__focus-tick"></div>
+      <div class="camera-hud__focus-tick camera-hud__focus-tick--major" data-val="0.3m"></div>
+      
+      <div class="camera-hud__focus-indicator" id="hudFocusIndicator">
+        <svg viewBox="0 0 10 10" fill="currentColor">
+          <polygon points="0,0 10,5 0,10" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav__brand">
+      <span class="logo-mark logo-mark--sm">in</span>
+      <span class="nav__brand-text">Innovative<em>studio</em></span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#studio">Studio</a>
+      <a href="#why">Why Us</a>
+      <a href="#services">Services</a>
+      <a href="#contact" class="nav__cta">Let's Talk</a>
+    </nav>
+    <button class="nav__burger" id="navBurger" aria-label="Menu"><span></span><span></span></button>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__gradient"></div>
+      <div class="hero__inner">
+        <div class="hero__eyebrow reveal-up">
+          <span class="dot"></span> Fine Art Photography · Cinematic Videography · Creative Direction
+        </div>
+        <h1 class="hero__title">
+          <span class="line"><span>Capturing the Essence</span></span>
+          <span class="line"><span>of Light &amp; <em>Emotion</em></span></span>
+        </h1>
+        <p class="hero__sub reveal-up">
+          A premier visual production studio based in the UAE — crafting high-end commercial campaigns,
+          fashion editorials, and cinematic brand films with pristine detail.
+        </p>
+        <div class="hero__actions reveal-up">
+          <a href="#services" class="btn btn--primary">
+            <span>Explore Our Portfolio</span>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#contact" class="btn btn--ghost">Start a Project</a>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="hero__scroll-line"><i></i></div>
+      </div>
+      <div class="hero__marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Fashion Editorial</span><span class="sep">✦</span>
+          <span>Commercial Campaigns</span><span class="sep">✦</span>
+          <span>Cinematic Videography</span><span class="sep">✦</span>
+          <span>Portraiture &amp; Headshots</span><span class="sep">✦</span>
+          <span>Architectural &amp; Interiors</span><span class="sep">✦</span>
+          <span>Fine Art Retouching</span><span class="sep">✦</span>
+          <span>Fashion Editorial</span><span class="sep">✦</span>
+          <span>Commercial Campaigns</span><span class="sep">✦</span>
+          <span>Cinematic Videography</span><span class="sep">✦</span>
+          <span>Portraiture &amp; Headshots</span><span class="sep">✦</span>
+          <span>Architectural &amp; Interiors</span><span class="sep">✦</span>
+          <span>Fine Art Retouching</span><span class="sep">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+      <div class="section-head">
+        <span class="section-tag reveal-up">01 — About Our Studio</span>
+      </div>
+      <div class="about__grid">
+        <div class="about__text">
+          <h2 class="about__title split-lines">
+            We craft visual narratives that elevate your brand to fine-art standards.
+          </h2>
+          <p class="reveal-up">
+            We are a full-service creative photography and cinematic visual production studio based in the UAE. 
+            We help designers, brands, and agencies build striking visual portfolios through modern styling, 
+            impeccable lighting, and strategic creative direction.
+          </p>
+          <p class="reveal-up">
+            From high-end fashion editorials and commercial product campaigns to architectural documentation 
+            and high-resolution corporate portraiture, we handle every detail under one creative roof. 
+            Our in-house production team delivers pristine color-grading and professional retouching for 
+            pixel-perfect results.
+          </p>
+          <div class="about__stats">
+            <div class="stat reveal-up"><span class="stat__num" data-count="8">0</span><span class="stat__plus">+</span><span class="stat__label">Specialties</span></div>
+            <div class="stat reveal-up"><span class="stat__num" data-count="100">0</span><span class="stat__plus">%</span><span class="stat__label">In-house Retouching</span></div>
+            <div class="stat reveal-up"><span class="stat__num" data-count="1">0</span><span class="stat__plus"></span><span class="stat__label">Creative Roof, UAE</span></div>
+          </div>
+        </div>
+        <div class="about__media">
+          <div class="about__img about__img--main" data-tilt>
+            <img src="assets/img/about1.jpeg" alt="Photographer at work capturing brand imagery" loading="lazy" />
+            <div class="about__img-badge">Since day one · UAE</div>
+          </div>
+          <div class="about__img about__img--sub" data-tilt>
+            <img src="assets/img/about2.jpeg" alt="Creative production in the studio" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERTISE ============ -->
+    <section class="expertise" id="expertise">
+      <div class="section-head section-head--center">
+        <span class="section-tag reveal-up">02 — Our Expertise</span>
+        <h2 class="section-title split-lines">Impeccable visual execution, captured in frame</h2>
+      </div>
+      <div class="expertise__grid" id="expertiseGrid">
+        <article class="xcard" data-tilt>
+          <div class="xcard__icon" data-icon="fashion"></div>
+          <h3>Editorial &amp; Fashion</h3>
+          <p>High-contrast, high-fashion imagery built for publications and luxury apparel brands.</p>
+          <span class="xcard__no">01</span>
+        </article>
+        <article class="xcard" data-tilt>
+          <div class="xcard__icon" data-icon="commercial"></div>
+          <h3>Commercial &amp; Product</h3>
+          <p>Pristine, detail-rich product and brand campaigns designed to sell and inspire.</p>
+          <span class="xcard__no">02</span>
+        </article>
+        <article class="xcard" data-tilt>
+          <div class="xcard__icon" data-icon="video"></div>
+          <h3>Cinematic Videography</h3>
+          <p>High-end promotional videos, cinematic brand documentaries, and social reels.</p>
+          <span class="xcard__no">03</span>
+        </article>
+        <article class="xcard" data-tilt>
+          <div class="xcard__icon" data-icon="portrait"></div>
+          <h3>Portrait &amp; Headshots</h3>
+          <p>Expressive editorial, corporate, and creative portraiture capturing character and mood.</p>
+          <span class="xcard__no">04</span>
+        </article>
+        <article class="xcard" data-tilt>
+          <div class="xcard__icon" data-icon="architecture"></div>
+          <h3>Architectural &amp; Interiors</h3>
+          <p>Documenting spatial design with precise perspective, symmetry, and natural light.</p>
+          <span class="xcard__no">05</span>
+        </article>
+        <article class="xcard" data-tilt>
+          <div class="xcard__icon" data-icon="event"></div>
+          <h3>Premium Event Coverage</h3>
+          <p>Launches, runway shows, and corporate summits documented with an editorial eye.</p>
+          <span class="xcard__no">06</span>
+        </article>
+        <article class="xcard" data-tilt>
+          <div class="xcard__icon" data-icon="styling"></div>
+          <h3>Creative Direction &amp; Set</h3>
+          <p>Concept design, location scouting, set building, and professional styling strategy.</p>
+          <span class="xcard__no">07</span>
+        </article>
+        <article class="xcard" data-tilt>
+          <div class="xcard__icon" data-icon="retouching"></div>
+          <h3>High-End Retouching</h3>
+          <p>Impeccable color grading, skin retouches, and compositing for a polished finish.</p>
+          <span class="xcard__no">08</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CREATIVE STUDIO / VISUAL PRODUCTION ============ -->
+    <section class="studio" id="studio">
+      <div class="studio__sticky">
+        <div class="section-tag reveal-up">03 — Creative Studio &amp; Visual Production</div>
+        <h2 class="studio__title split-lines">
+          We capture, create &amp; produce powerful visual content that brings brands to life.
+        </h2>
+        <p class="studio__lead reveal-up">
+          Through photography, videography and event coverage, our in-house team tells your brand's
+          story frame by frame.
+        </p>
+        <div class="studio__index">
+          <div class="studio__index-item active" data-index="0"><span>01</span> Photography</div>
+          <div class="studio__index-item" data-index="1"><span>02</span> Videography</div>
+          <div class="studio__index-item" data-index="2"><span>03</span> Event Coverage</div>
+          <div class="studio__index-item" data-index="3"><span>04</span> Product Shoot</div>
+        </div>
+      </div>
+      <div class="studio__panels" id="studioPanels">
+        <div class="spanel" data-index="0">
+          <div class="spanel__media" data-tilt>
+            <img src="assets/img/photo.jpeg" alt="Photography — professional camera gear" loading="lazy" />
+            <div class="spanel__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></div>
+          </div>
+          <div class="spanel__meta">
+            <span class="spanel__no">01 / 04</span>
+            <h3>Photography</h3>
+            <p>Corporate shoots, portraits and lifestyle imagery captured with an eye for light and detail.</p>
+          </div>
+        </div>
+        <div class="spanel" data-index="1">
+          <div class="spanel__media" data-tilt>
+            <img src="assets/img/video.jpeg" alt="Videography — cinema camera rig" loading="lazy" />
+            <div class="spanel__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></div>
+          </div>
+          <div class="spanel__meta">
+            <span class="spanel__no">02 / 04</span>
+            <h3>Videography</h3>
+            <p>Promotional videos and cinematic brand films produced with professional cinema rigs.</p>
+          </div>
+        </div>
+        <div class="spanel" data-index="2">
+          <div class="spanel__media" data-tilt>
+            <img src="assets/img/event.jpeg" alt="Event coverage" loading="lazy" />
+            <div class="spanel__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></div>
+          </div>
+          <div class="spanel__meta">
+            <span class="spanel__no">03 / 04</span>
+            <h3>Event Coverage</h3>
+            <p>Full coverage of launches, conferences and events — every key moment documented.</p>
+          </div>
+        </div>
+        <div class="spanel" data-index="3">
+          <div class="spanel__media" data-tilt>
+            <img src="assets/img/product.jpeg" alt="Product shoot" loading="lazy" />
+            <div class="spanel__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></div>
+          </div>
+          <div class="spanel__meta">
+            <span class="spanel__no">04 / 04</span>
+            <h3>Product Shoot</h3>
+            <p>Studio-lit product photography that makes your products look their absolute best.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APPROACH ============ -->
+    <section class="approach" id="approach">
+      <div class="approach__inner">
+        <span class="section-tag reveal-up">04 — Our Approach</span>
+        <h2 class="approach__quote">
+          <span class="split-words">We don't just design — we build brand perception through strategic thinking, modern aesthetics and powerful visual storytelling.</span>
+        </h2>
+      </div>
+    </section>
+
+    <!-- ============ WHY CHOOSE US ============ -->
+    <section class="why" id="why">
+      <div class="why__head">
+        <span class="section-tag reveal-up">05 — Why Choose Us</span>
+        <h2 class="why__title split-lines">Editorial quality, captured with state-of-the-art vision.</h2>
+        <div class="why__device" data-tilt>
+          <img src="assets/img/why-devices.jpeg" alt="Professional photography displayed across premium layouts" loading="lazy" />
+        </div>
+      </div>
+      <div class="why__grid">
+        <article class="wcard reveal-up">
+          <span class="wcard__ico">✦</span><h3>Medium Format Systems</h3>
+          <p>Pristine, ultra-high resolution image quality using industry-standard Hasselblad and Sony systems.</p>
+        </article>
+        <article class="wcard reveal-up">
+          <span class="wcard__ico">⚡</span><h3>Rapid Gallery Delivery</h3>
+          <p>Efficient post-production workflows that deliver final retouched galleries with speed.</p>
+        </article>
+        <article class="wcard reveal-up">
+          <span class="wcard__ico">◈</span><h3>Bespoke Creative Direction</h3>
+          <p>Complete styling, concept blueprints, and location setups tailored to your brand identity.</p>
+        </article>
+        <article class="wcard reveal-up">
+          <span class="wcard__ico">✷</span><h3>In-house Production Team</h3>
+          <p>Photographers, directors, retouchers, and lighting artists working side by side.</p>
+        </article>
+        <article class="wcard reveal-up">
+          <span class="wcard__ico">◎</span><h3>Visual Marketing Strategy</h3>
+          <p>Visual assets built with high marketing intelligence to convert views into customers.</p>
+        </article>
+        <article class="wcard reveal-up">
+          <span class="wcard__ico">⬡</span><h3>UAE Scenic Scouting</h3>
+          <p>Exclusive access to prime indoor studios and desert/architectural locations across the Emirates.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="services" id="services">
+      <div class="section-head section-head--center">
+        <span class="section-tag reveal-up">06 — Production Packages</span>
+        <h2 class="section-title split-lines">From fashion campaigns to cinematic reels</h2>
+      </div>
+      <ul class="services__list" id="servicesList">
+        <li class="sitem"><span class="sitem__no">01</span><span class="sitem__name">Editorial Fashion Shoot</span><span class="sitem__arrow">→</span></li>
+        <li class="sitem"><span class="sitem__no">02</span><span class="sitem__name">Commercial Product Campaign</span><span class="sitem__arrow">→</span></li>
+        <li class="sitem"><span class="sitem__no">03</span><span class="sitem__name">Corporate Portraiture &amp; Headshots</span><span class="sitem__arrow">→</span></li>
+        <li class="sitem"><span class="sitem__no">04</span><span class="sitem__name">Architectural / Interior Photography</span><span class="sitem__arrow">→</span></li>
+        <li class="sitem"><span class="sitem__no">05</span><span class="sitem__name">Brand Documentary &amp; Cinematic Promos</span><span class="sitem__arrow">→</span></li>
+        <li class="sitem"><span class="sitem__no">06</span><span class="sitem__name">High-End Retouching &amp; Color Grading</span><span class="sitem__arrow">→</span></li>
+        <li class="sitem"><span class="sitem__no">07</span><span class="sitem__name">Event Coverage &amp; Visual Recap</span><span class="sitem__arrow">→</span></li>
+        <li class="sitem"><span class="sitem__no">08</span><span class="sitem__name">Creative Direction &amp; Set Design</span><span class="sitem__arrow">→</span></li>
+      </ul>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <div class="contact__inner">
+        <span class="section-tag reveal-up">07 — Book a Session</span>
+        <h2 class="contact__title split-lines">Let's bring your creative vision to life.</h2>
+        <div class="contact__grid">
+          <div class="contact__col">
+            <span class="contact__label">Visit the studio</span>
+            <a class="contact__value" href="https://maps.google.com/?q=Mega+Mall+Sharjah+Budaniq" target="_blank" rel="noopener">
+              King Abdul Aziz Street — Behind 2XL Building,<br/>Backside of Mega Mall, Budaniq, Sharjah, UAE
+            </a>
+          </div>
+          <div class="contact__col">
+            <span class="contact__label">Call us</span>
+            <a class="contact__value" href="tel:+971501592818">+971 50 159 2818</a>
+            <a class="contact__value" href="tel:+971501592131">+971 50 159 2131</a>
+          </div>
+          <div class="contact__col">
+            <span class="contact__label">Email &amp; Social</span>
+            <a class="contact__value" href="mailto:studioinnovativeuae@gmail.com">studioinnovativeuae@gmail.com</a>
+            <a class="contact__value" href="https://instagram.com/innovative_ae" target="_blank" rel="noopener">@innovative_ae</a>
+          </div>
+        </div>
+        <a href="mailto:studioinnovativeuae@gmail.com" class="btn btn--primary btn--lg">
+          <span>Start Your Project</span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__brand">
+      <span class="logo-mark logo-mark--sm">in</span>
+      <div>
+        <strong>Innovative<em>studio</em></strong>
+        <span>Designed to Inspire Beyond Imagination</span>
+      </div>
+    </div>
+    <div class="footer__tags">Fine Art Photography · Cinematic Videography · Creative Direction</div>
+    <div class="footer__bottom">
+      <span>© <span id="year"></span> Innovative Studio · Sharjah, UAE</span>
+      <a href="#hero">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Libraries (self-hosted) -->
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
